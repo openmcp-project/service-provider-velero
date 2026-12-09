@@ -148,7 +148,7 @@ func TestSecretCleaner_Cleanup(t *testing.T) {
 		{
 			name:            "error is returned when list fails",
 			targetNamespace: "velero",
-			cluster:         newFakeCluster(t, "velero", listErrClient{}),
+			cluster:         newFakeCluster(t, "velero", listErrClient{Client: fake.NewClientBuilder().Build()}),
 			secretsToKeep:   []corev1.LocalObjectReference{},
 			wantListErr:     true,
 		},
